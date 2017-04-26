@@ -67,12 +67,22 @@ cockpit.AddLayout(layout, "2D", true);
 
 // create a UI element
 HUDLabel label = new HUDLabel(...);
-label.Create()
+label.Create();
 // add to layout, pinning it to the bottom-center of the layout
 layout.Add( label, new LayoutOptions() { Flags = LayoutFlags.None,
     PinSourcePoint2D = LayoutUtil.BoxPointF(label , BoxPosition.CenterBottom),
     PinTargetPoint2D = LayoutUtil.BoxPointF(layout.BoxElement, BoxPosition.CenterBottom)
 });
+
+
+// add button pinned to top-right of label
+HUDButton button = new HUDButton (...);
+button.Create();
+layout.Add( button, new LayoutOptions() { Flags = LayoutFlags.None,
+    PinSourcePoint2D = LayoutUtil.BoxPointF(button, BoxPosition.BottomLeft),
+    PinTargetPoint2D = LayoutUtil.BoxPointF(label, BoxPosition.TopRight)
+});
+
 ~~~~~
 
 # VR-App Sample Code
@@ -90,7 +100,7 @@ PinnedBoxes3DLayoutSolver layoutCalc = new PinnedBoxes3DLayoutSolver(uiContainer
 PinnedBoxesLayout layout = new PinnedBoxesLayout(cockpit, layoutCalc);
 cockpit.AddLayout(layout, "Surface", true);
 
-(same code as above to add label)
+(same code as above to add label and button)
 ~~~~
 
 
