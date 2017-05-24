@@ -9,10 +9,10 @@ It is recommended that you start with a sample scene from the [frame3SharpSample
 4. Assign the scene config script to the *Frame3Context* GameObject you created in step 2
     * If you are using [gsUnityVR](https://github.com/gradientspace/gsunityvr) Auto-Configuration, Drag the existing *Main Camera* in the scene into the **VR Camera Rig** slot for this script, and check **Auto Config VR**
 5. Add the following Layers (*Layers* button in the top-right, then *Edit Layers* at the bottom of the popup menu):
-      1. 3DWidgetOverlay
-      2. HUDOverlay
-      3. UIOverlay
-      4. CursorOverlay
+    * 3DWidgetOverlay
+    * HUDOverlay
+    * UIOverlay
+    * CursorOverlay
 
    You can add these in any of the empty layer fields, but you should keep the relative order. 
 6. Press Play. You should be able to run without errors at this point.
