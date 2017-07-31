@@ -4,3 +4,5 @@ However, they might be wildly out of date!
 
 
 [[Layout System]]
+
+[[Text Rendering]]
