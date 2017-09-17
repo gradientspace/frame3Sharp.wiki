@@ -13,6 +13,8 @@ The above are not hard/fast rules, however some f3 code automatically configures
 
 Note that the layer IDs are actually set by querying Unity, because the layers themselves have to be set up in the Unity scene (under the **Layers** drop-down in the top-right of the Unity editor). The field names are the same as the string names set in Unity. This also determines the compositing order of the layer cameras.
 
+Also note that there is no explicit association between cameras and layers. However each unity **Camera** has a **cullingMask** field, which is a bitmask of which layers to include. We configure these bitmasks appropriately when the cameras are constructed in CameraTracking.Initialize().
+
 
 # SOMaterial
 
