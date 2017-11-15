@@ -39,10 +39,32 @@ scene.TypeRegistry.RegisterType(MyCustomSOTypes.MyCustomType , EmitFunctionImpl,
 The built-in SO emitters are in the extensions class **SceneSerializerEmitTypesExt**. You can use these as examples for how to emit your custom SO type. If you are subclassing a built-in SO type, you can also use functions in this class to emit the base-class data. And, there are utility functions like **EmitTransform**, **EmitMaterial**, **EmitMeshAscii**, etc, which store built-in complex data types, which the de-serialization code already knows how to interpret.
 
 
+# Deserialization
+
+``SceneSerializer.Restore(IInputStream i, FScene scene)`` is the top-level function for restoring a scene from a serialized version. This is quite a bit more complex than serialization.
+
+Unlike IOutputStream, which has functions for writing various strings and data types, **IInputStream** has a set of event handlers which are called as the data stream is parsed and different objects are encountered. The *SceneSerializer* registers various internal functions to respond to these handlers. *Note that if you want to implement custom deserialization, you can bypass SceneSerializer and listen to these events yourself*.
+
+During deserialization, SceneSerializer has an internal state machine/stack, and so invalid/unknown serializations can be handled cleanly, up to a point. For example if I try to deserialize a stream that contains records for SOTypes that are not in the TypeRegistry, they will simply be ignored.
+
+# SOFactory
+
+The **SceneSerializer.ISceneObjectFactory** must be set before deserializing. Each time the "end" of a SceneObject record is encountered, **ISceneObjectFactory.Build** is called to convert the record into an actual SO instance.
+
+The **SOFactory** class provides a default implementation that can rebuild the built-in SO types. These functions may be useful as a guideline for implementing your own SO builders. 
+
+If you register an **SOBuildFunc** for your SOType with the TypeRegistry (as shown above), then it will be called when records with your SO type identifier are found. The delegate for the SOBuildFunc is
+````
+public delegate SceneObject SOBuildFunc(SOFactory factory, FScene scene, TypedAttribSet attributes)
+````
+The **TypedAttribSet** contains Attributes that were interpreted from the stream, stored as string/object pairs. In your builder, you have to handle any type conversion/checking/etc. To simplify this, SOFactory contains functions with names like **safe_set_property_f()**, which will only try to set an attribute of the SO if the property is parsed correctly.
+
+As an more low-level alternative to registering SOBuildFunc types, you can also subclass **SOFactory** and override the **BuildSOFromType()** method. This may be necessary if, for example, you would like to build different SO types based on some property other than the type identifier string.
+
 
 # Data Read/Write
 
-**IOutputStream** is an interface that provides the functions that SceneSerializer uses to write data. **XMLOutputStream** is provided as a default implementation. 
+**IOutputStream** is an interface that provides the functions that SceneSerializer uses to write data. **XMLOutputStream** is provided as a default implementation. **IInputStream** parses a serialized stream, **XMLInputStream** is also provided.
 
 Much of the serialization is based on strings that are assumed to be consistent between write and read. These strings are defined in the **IOStrings** static class. To serialize your own types/attributes/etc, you will have to define your own constant strings. Make sure they are different than the built-in strings!
 
