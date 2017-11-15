@@ -71,6 +71,9 @@ Much of the serialization is based on strings that are assumed to be consistent 
 **IOutputStream** implementations can serialize attributes of different types (eg int, bool, array-of-Vector3d, etc). We assume this may be serialized as a string of numbers, a binary buffer, etc. So, at restore time, we need to know the type to interpret the attribute, and this happens before any (custom or built-in) SO-type-handlers have a chance to run. So, we use a string-name-prefix convention to specify the buffer type. See **IOStrings** for details.
 
 
+# gSerialization
+
+The geometry3Sharp library that F3 is built on contains a static class **gSerialization** that can Store/Restore many G3 data structures to/from a binary stream using BinaryReader/BinaryWriter. You may find this class useful to serialize your own complex data structures. The function ``IOutputStream.AddAttribute(string sName, byte[] buffer)``` can be used to store an arbitrary block of bytes in a TypedAttribSet.
 
 
 
